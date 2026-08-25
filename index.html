@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>電商商品文案產生器</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>電商商品文案產生器</h1>
+
+    <p class="subtitle">
+        輸入商品資訊，自動產生電商商品文案
+    </p>
+
+    <label>商品名稱</label>
+
+    <input
+        id="product"
+        placeholder="例如：段純貞霸王手工水餃"
+    >
+
+    <label>口味／規格</label>
+
+    <input
+        id="flavor"
+        placeholder="例如：高麗菜｜12包"
+    >
+
+    <label>商品特色</label>
+
+    <textarea
+        id="features"
+        placeholder="例如：台灣豬後腿肉、新鮮高麗菜、手工包製"
+    ></textarea>
+
+    <label>目標客群</label>
+
+    <input
+        id="customer"
+        placeholder="例如：家庭、小家庭、上班族"
+    >
+
+    <button onclick="generateCopy()">
+        產生商品文案
+    </button>
+
+    <div class="output">
+
+        <h2>商品標題</h2>
+        <div id="title" class="result"></div>
+
+        <h2>商品賣點</h2>
+        <div id="sellingPoint" class="result"></div>
+
+        <h2>商品介紹</h2>
+        <div id="description" class="result"></div>
+
+        <h2>使用情境</h2>
+        <div id="scenario" class="result"></div>
+
+        <h2>FAQ</h2>
+        <div id="faq" class="result"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
