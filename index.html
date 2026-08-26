@@ -1,83 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-
+<html lang="zh-Hant">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>電商商品文案產生器</title>
-
-<link rel="stylesheet" href="style.css">
-
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>電商商品文案產生器</h1>
-
-    <p class="subtitle">
-        輸入商品資訊，自動產生電商商品文案
-    </p>
-
-    <label>商品名稱</label>
-
-    <input
-        id="product"
-        placeholder="例如：段純貞霸王手工水餃"
-    >
-
-    <label>口味／規格</label>
-
-    <input
-        id="flavor"
-        placeholder="例如：高麗菜｜12包"
-    >
-
-    <label>商品特色</label>
-
-    <textarea
-        id="features"
-        placeholder="例如：台灣豬後腿肉、新鮮高麗菜、手工包製"
-    ></textarea>
-
-    <label>目標客群</label>
-
-    <input
-        id="customer"
-        placeholder="例如：家庭、小家庭、上班族"
-    >
-
-    <button onclick="generateCopy()">
-        產生商品文案
-    </button>
-
-    <div class="output">
-
-        <h2>商品標題</h2>
-        <div id="title" class="result"></div>
-
-        <h2>商品賣點</h2>
-        <div id="sellingPoint" class="result"></div>
-
-        <h2>商品介紹</h2>
-        <div id="description" class="result"></div>
-
-        <h2>使用情境</h2>
-        <div id="scenario" class="result"></div>
-
-        <h2>FAQ</h2>
-        <div id="faq" class="result"></div>
-
-    </div>
-
-</div>
-
-<script src="script.js"></script>
-
-</body>
-
-</html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E211D;--bg-2:#163029;--kraft:#E6D3A0;--kraft-dim:#D2BB80;--kraft-dark:#C7AE73;--ink:#2B2013;--ink-soft:#5C4E32;--persimmon:#E4572E;--persimmon-dim:#B8431F;--mustard:#F0A202;--paper-text:#F3ECD8;--text-mid:#A9C2B8;--focus:#F6C453}
+  *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 12% 10%,rgba(228,87,46,.10),transparent 40%),radial-gradient(circle at 90% 85%,rgba(240,162,2,.08),transparent 45%),var(--bg);color:var(--paper-text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  body{display:flex;justify-content:center;padding:56px 18px 90px}.wrap{width:100%;max-width:660px}.eyebrow{font-family:"Anton",sans-serif;font-size:12.5px;letter-spacing:.24em;color:var(--persimmon);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}.eyebrow:before{content:"";width:24px;height:2px;background:var(--persimmon)}
+  h1{font-weight:900;font-size:clamp(30px,5.4vw,42px);line-height:1.25;margin:0 0 10px;letter-spacing:.01em}h1 em{font-style:normal;color:var(--mustard)}.sub{color:var(--text-mid);font-size:14.5px;line-height:1.75;max-width:52ch;margin:0 0 40px}.tag-wrap{position:relative;padding-top:34px}.tag-string{position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:34px;background:repeating-linear-gradient(180deg,var(--kraft-dark) 0 6px,transparent 6px 10px)}.tag-hole{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px var(--kraft-dark),inset 0 2px 3px rgba(0,0,0,.4);z-index:3}.tag{position:relative;background:var(--kraft);color:var(--ink);border-radius:6px;padding:40px 30px 32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1.5px dashed var(--kraft-dark)}.tag:before{content:"";position:absolute;inset:0;border-radius:6px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0,transparent 1px,transparent 2px),repeating-linear-gradient(90deg,rgba(0,0,0,.01) 0,transparent 1px,transparent 2px);pointer-events:none}.field{margin-bottom:20px}.field label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:.02em}.field label .opt{font-weight:400;color:var(--ink-soft)}.field input,.field textarea,.field select{width:100%;font-family:"Noto Sans TC",sans-serif;font-size:15px;padding:11px 12px;border:1.5px solid var(--kraft-dark);border-radius:4px;background:#FBF5E4;color:var(--ink)}.field textarea{min-height:96px;resize:vertical;line-height:1.6}.field input:focus,.field textarea:focus,.field select:focus,button:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+  .submit{width:100%;margin-top:6px;background:var(--persimmon);color:#FFF6EA;border:none;border-radius:5px;padding:15px;font-weight:700;font-size:15.5px;letter-spacing:.03em;cursor:pointer;transition:background .15s ease,transform .1s ease}.submit:hover{background:var(--persimmon-dim)}.submit:active{transform:scale(.99)}.error{margin-top:12px;padding:10px 12px;background:#F7D9CD;border:1px solid var(--persimmon);color:var(--persimmon-dim);font-size:13.5px;border-radius:4px;display:none}.receipt-holder{display:none;margin-top:8px}.receipt{position:relative;background:#FBF5E4;color:var(--ink);padding:26px 26px 34px;box-shadow:0 24px 50px -22px rgba(0,0,0,.55);animation:unroll .5s cubic-bezier(.2,.8,.3,1) forwards;transform-origin:top center}@keyframes unroll{0%{opacity:0;transform:scaleY(.85) translateY(-10px)}100%{opacity:1;transform:scaleY(1) translateY(0)}}.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:14px;background:linear-gradient(135deg,transparent 50%,#FBF5E4 50%) 0 0/14px 14px repeat-x,linear-gradient(-135deg,transparent 50%,#FBF5E4 50%) 0 0/14px 14px repeat-x;background-position:0 0,7px 0}.section-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--persimmon-dim);font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}.section-label:first-child{margin-top:0}.section-label:before{content:"※";font-size:13px}.headline-item{font-weight:900;font-size:18px;line-height:1.5;padding:8px 0;border-bottom:1px dashed var(--kraft-dark)}.headline-item:last-child{border-bottom:none}ul.plain{margin:0;padding:0;list-style:none}ul.plain li{padding:6px 0 6px 22px;position:relative;font-size:14.5px;line-height:1.7}ul.plain li:before{content:"–";position:absolute;left:0;color:var(--persimmon);font-weight:700}.intro-text{font-size:14.5px;line-height:1.85}.desc-item{padding:10px 0;border-bottom:1px dashed var(--kraft-dark)}.desc-item:last-of-type{border-bottom:none}.faq-item{margin-bottom:14px}.faq-q{font-weight:700;font-size:14.5px;margin-bottom:4px}.faq-q:before{content:"Q. ";color:var(--persimmon)}.faq-a{font-size:13.5px;color:var(--ink-soft);line-height:1.7;padding-left:20px}.copy-btn{margin-top:24px;width:100%;background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:4px;padding:11px;font-size:13.5px;font-weight:700;cursor:pointer}.copy-btn:hover{background:var(--ink);color:var(--kraft)}.copy-btn.copied{background:var(--persimmon);border-color:var(--persimmon);color:#fff}footer{margin-top:30px;text-align:center;color:var(--text-mid);font-size:12px;line-height:1.8}
+</style></head><body><div class="wrap"><div class="eyebrow">Product Copy Generator</div><h1>電商商品<em>文案</em>產生器</h1><p class="sub">輸入商品資訊，一鍵產出標題、賣點、多版本商品描述與 FAQ，上架前的文案第一版直接搞定。</p><div class="tag-wrap"><div class="tag-string"></div><div class="tag-hole"></div><div class="tag"><div class="field"><label for="pName">商品名稱</label><input id="pName" placeholder="例：義大利真皮手提托特包"></div><div class="field"><label for="pVariant">顏色／尺寸 <span class="opt">（可填多個，用頓號分隔）</span></label><input id="pVariant" placeholder="例：黑色、棕色、35~39碼"></div><div class="field"><label for="pFeature">商品特色 <span class="opt">（條列或簡述皆可，越具體越好，一行一項）</span></label><textarea id="pFeature" placeholder="例：義大利進口牛皮&#10;手工車縫工藝&#10;金屬五金鍍鈀防氧化&#10;附贈防塵袋與保證卡"></textarea></div><div class="row2"><div class="field"><label for="pAudience">目標客群 <span class="opt">（選填）</span></label><input id="pAudience" placeholder="例：注重穿搭質感的上班族、送禮族群"></div><div class="field"><label for="pTone">文案語氣</label><select id="pTone"><option value="professional" selected>專業可信賴</option><option value="playful">活潑有趣</option><option value="warm">溫馨療癒</option><option value="minimal">簡約質感</option><option value="promo">促銷熱賣</option></select></div></div><button class="submit" id="genBtn">產生商品文案</button><div class="error" id="errorBox"></div></div></div><div class="receipt-holder" id="receiptHolder"><div class="receipt" id="receipt"></div></div><footer>產出內容為模板組合生成，僅供上架草稿參考，正式上架前請再自行潤飾與核實商品資訊。</footer></div><script>
+function parseLines(str){return str.split(/[\n、,，]/).map(s=>s.trim()).filter(Boolean)}
+const TONE_META={professional:{bulletPrefix:'✓ ',bulletSuffix:''},playful:{bulletPrefix:'🔥 ',bulletSuffix:''},warm:{bulletPrefix:'🌿 ',bulletSuffix:''},minimal:{bulletPrefix:'· ',bulletSuffix:''},promo:{bulletPrefix:'⚡ ',bulletSuffix:'，手刀入手'}};
+const CONTENT={professional:{headline:(name,f,aud)=>[`${name}｜${f}，工藝與質感值得信賴`,`嚴選${name}，${f}，展現細節裡的講究`,`${aud||'注重質感的你'}都在選的${name}，經得起長期使用`],descriptions:(name,featStr,aud)=>[`${name}採用${featStr}，每一個細節都經過嚴選把關，是重視品質與工藝的你可以安心入手的選擇。無論日常或正式場合，${name}都能從容應對，成為值得長期擁有的單品。`,`如果你正在找一件經得起長期使用的好物，${name}會是不錯的答案——${featStr}，讓品質看得見、也用得出來。${aud||'注重穿搭細節的你'}也會欣賞這種低調卻經得起細看的講究。`,`${name}：${featStr}。專業把關，細節到位，值得信賴。`]},playful:{headline:(name,f,aud)=>[`誰能拒絕${name}？${f}根本讓人心動`,` ${name}也太好看了吧，${f}直接被圈粉`,`${aud||'大家'}都在敲碗：${name}好看到犯規`],descriptions:(name,featStr,aud)=>[`老實說看到${name}的第一眼就被電到，${featStr}，每一項都讓人心動，用過真的會回不去！`,` ${aud||'大家'}都在問哪裡買，答案就是${name}——${featStr}，根本是造型救星，約會、聚餐、出遊通通能靠它輕鬆凹造型。`,`${name}，${featStr}，就是這麼好看，先搶先贏！`]},warm:{headline:(name,f,aud)=>[`給自己的一份禮物：${name}`,`${name}，${f}，陪你走過每個重要日子`,`獻給${aud||'努力生活的你'}的溫柔選擇：${name}`],descriptions:(name,featStr,aud)=>[`${name}想陪你走過生活裡的每個片刻，${featStr}，是我們想給你的溫柔心意。`,`偶爾也該對自己好一點，${name}的${featStr}，就是最溫暖的理由。${aud||'努力生活的你'}也值得擁有一件能陪伴長久的好物。`,`${name}：${featStr}。願它成為你生活裡，一份安心又踏實的陪伴。`]},minimal:{headline:(name,f,aud)=>[`${name}．${f}`,`純粹好物，${name}`,`${f}，恰到好處的${name}`],descriptions:(name,featStr,aud)=>[`${name}。${featStr}。沒有多餘的裝飾，只留下真正重要的部分，剛剛好，就夠了。`,`簡單，但不將就——${name}把${featStr}做到位，其餘的交給時間證明。${aud||'喜歡簡約質感的你'}也會喜歡這種克制與講究。`,`${name}：${featStr}。`]},promo:{headline:(name,f,aud)=>[`限時優惠！${name}只到今天`,`${aud||'手刀下單的你'}別錯過：${name}現省不買可惜`,`熱銷款${name}，${f}再不搶就沒了`],descriptions:(name,featStr,aud)=>[`限時開賣中！${name}主打${featStr}，這波真的不搶可惜，數量有限、售完為止，真的要搶要快！`,`${aud||'精打細算的你'}別猶豫了，${name}——${featStr}，手刀加入購物車，錯過不知道要等多久。`,`${name}，${featStr}，現在下單最划算，晚了只能扼腕！`]}};
+function buildFaq(name,variants,audience){const variantText=variants.length?variants.join('、'):'目前提供的選項';return[{q:'商品的材質與保養方式？',a:'建議避免長時間曝曬或接觸潮濕環境，日常可用乾布輕輕擦拭，若為皮革材質建議定期使用皮革保養油保養，以延長使用壽命。'},{q:`${name}適合什麼場合／哪些人使用？`,a:`只要是${audience||'重視穿搭細節的朋友'}都適合，可依個人風格與使用場合挑選適合的款式與顏色。`},{q:'顏色／尺寸要怎麼選？',a:`可以依照個人喜好與需求，從${variantText}中挑選；若不確定尺寸，建議參考商品頁的尺寸對照表，或於下單前洽詢客服。`},{q:'如何確保商品為正品？',a:'我們販售的商品皆保證為正品，並提供保證卡／購買憑證，如有任何疑慮歡迎於購買前洽詢客服。'},{q:'收到商品後發現與描述有落差怎麼辦？',a:'若商品有瑕疵或與頁面描述不符，請於收到商品起 7 天內聯繫客服，我們會盡快協助處理退換貨事宜。'}]}
+const pVariant=document.getElementById('pVariant'),pFeature=document.getElementById('pFeature'),errorBox=document.getElementById('errorBox');function showError(msg){errorBox.textContent=msg;errorBox.style.display='block'}function clearError(){errorBox.style.display='none'}
+document.getElementById('genBtn').addEventListener('click',()=>{clearError();const name=document.getElementById('pName').value.trim(),featureRaw=pFeature.value.trim();if(!name){showError('請輸入商品名稱。');return}if(!featureRaw){showError('請至少填寫一項商品特色。');return}const variants=parseLines(pVariant.value.trim()),features=parseLines(featureRaw),audience=document.getElementById('pAudience').value.trim(),toneKey=document.getElementById('pTone').value,meta=TONE_META[toneKey],content=CONTENT[toneKey],mainFeature=features[0],headlines=content.headline(name,mainFeature,audience),bullets=features.map(f=>meta.bulletPrefix+f+meta.bulletSuffix),featStr=features.join('、'),descriptions=content.descriptions(name,featStr,audience),faqs=buildFaq(name,variants,audience),receipt=document.getElementById('receipt');receipt.innerHTML=`<div class="section-label">標題</div>${headlines.map(h=>`<div class="headline-item">${h}</div>`).join('')}<div class="section-label">賣點</div><ul class="plain">${bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="section-label">商品描述（3 個版本可挑選）</div>${descriptions.map(d=>`<p class="intro-text desc-item">${d}</p>`).join('')}<div class="section-label">常見問答 FAQ</div>${faqs.map(f=>`<div class="faq-item"><div class="faq-q">${f.q}</div><div class="faq-a">${f.a}</div></div>`).join('')}<button class="copy-btn" id="copyBtn">複製全部文案</button>`;document.getElementById('receiptHolder').style.display='block';document.getElementById('receiptHolder').scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('copyBtn').addEventListener('click',e=>{const plain='【標題】\n'+headlines.join('\n')+'\n\n【賣點】\n'+bullets.join('\n')+'\n\n【商品描述】\n'+descriptions.map((d,i)=>`版本${i+1}：${d}`).join('\n\n')+'\n\n【常見問答 FAQ】\n'+faqs.map(f=>'Q. '+f.q+'\nA. '+f.a).join('\n\n');navigator.clipboard.writeText(plain).then(()=>{e.target.textContent='已複製到剪貼簿 ✓';e.target.classList.add('copied');setTimeout(()=>{e.target.textContent='複製全部文案';e.target.classList.remove('copied')},1800)})})});document.querySelectorAll('.tag input,.tag textarea').forEach(el=>{el.addEventListener('keydown',e=>{if(e.key==='Enter'&&el.tagName!=='TEXTAREA')document.getElementById('genBtn').click()})});
+</script></body></html>
